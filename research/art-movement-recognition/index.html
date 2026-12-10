@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which art movement is this painting? · Ruth Keglevich</title>
+<meta name="description" content="My 2015 art-movement classifier and colour visualization, reconstructed from the reports. The rebuild with a modern method is in progress.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ruthkb.github.io/research/art-movement-recognition/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/research/art-movement-recognition/">
+<meta property="og:title" content="Which art movement is this painting?">
+<meta property="og:description" content="My 2015 art-movement classifier and colour visualization, reconstructed from the reports. The rebuild with a modern method is in progress.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/art-movement-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Which art movement is this painting? (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Research</a></li>
+        <li><a href="../../work/">Work</a></li>
+        <li class="opt"><a href="../../#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Research</a>
+    <h1 id="title">Which art movement is this painting?</h1>
+    <p class="sub">In 2015 two UFMG courses shared one dataset of 38,833 paintings. One classified them into 25 art movements; the other showed how colour changes across art history. The code and the images were lost. The method is reconstructed from the reports; the re-run is being built.</p>
+    <dl class="facts">
+      <div><dt>Courses</dt><dd>Machine Learning · Data Visualization, UFMG 2015</dd></div>
+      <div><dt>Then</dt><dd>BIC + Unser descriptors, SVM ensemble, D3</dd></div>
+      <div><dt>Now</dt><dd><span class="status">Rebuild in progress</span></dd></div>
+      <div><dt>Report</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Data visualization report</a> (Portuguese, 3 pages)</dd></div>
+      <div><dt>Code</dt><dd>Repository not published yet</dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Interactive streamgraph: colour across art history, 2015 data" height="820" data-autoheight></iframe></div>
+      <figcaption>The 2015 streamgraph, running again on its original data: the share of works per colour across 29 movements. Hover a stream for its share and an example work; click to isolate a colour. <a href="colour/streamgraph-2015/index.html">Open it full screen</a>, or see <a href="colour/compare.html">2015 and 2026 side by side</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">Colour and texture histograms, an ensemble of SVMs and a weighted vote reached 66.4% across 25 movements in 2015. The rebuild will run that method again on a new, licence-clear dataset, next to a modern image model, and keep the 2015 number beside both.</p>
+    </div>
+    <div>
+      <div class="tn">
+        <div class="side then"><span class="label">2015 · as reported</span><b>66.4%</b><small>25 movements, weighted vote, 1,000 validation images</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · re-run</span><b>Coming soon</b><small>data source being chosen</small></div>
+      </div>
+      <p class="note">The report does not say whether the validation images were also used for tuning, so 66.4% may be optimistic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2015 · the original method</span>Colour, texture and a vote</h2>
+      <ul>
+        <li><b>BIC</b> (colour): 64 colours, each pixel counted as border or interior. 128 values.</li>
+        <li><b>Unser</b> (texture): 8 statistics of sum and difference histograms in 4 directions. 32 values.</li>
+        <li><b>RBF SVMs</b>: five trained on BIC over bagged subsets of 160 images per movement, one on Unser, and one on BIC and Unser together (<code>D_mix</code>).</li>
+        <li><b>V2 vote</b>: majority of the five BIC models; when the winner has two votes or fewer, <code>D_mix</code> decides.</li>
+      </ul>
+      <p>Best movements: Prehistory, Baroque, Realism, De Stijl, Pop Art, Op Art. Worst: Post-Impressionism, Futurism, Dada, Surrealism, which differ by meaning, period or region more than by colour and brushwork.</p>
+      <p>Reconstructing the vote turned up a detail: with five voters, any tie already means the winner has two votes or fewer, so V2's lower-error tie-break never decides anything. <code>D_mix</code> always takes over first.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Accuracy on 25 movements, as reported in 2015</p>
+      <p class="chart-sub">1,000 validation images, 40 per movement; chance is 4%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Setup</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">Unser alone<small>texture</small></th><td><div class="bar"><i style="--v:24.4"></i><span>24.4%</span></div></td></tr>
+          <tr class="then"><th scope="row">BIC alone<small>colour</small></th><td><div class="bar"><i style="--v:39.6"></i><span>39.6%</span></div></td></tr>
+          <tr class="then"><th scope="row">V1, majority vote</th><td><div class="bar"><i style="--v:44.4"></i><span>44.4%</span></div></td></tr>
+          <tr class="then best"><th scope="row">V2, vote with D_mix fallback</th><td><div class="bar"><i style="--v:66.4"></i><span>66.4%</span></div></td></tr>
+          <tr class="base"><th scope="row">Chance</th><td><div class="bar"><i style="--v:4"></i><span>4%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">On two very different movements, 200 images each, BIC alone reached 98%.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="data-title"><span class="yr then">2015 · the data</span>29 movements, 183 artists</h2>
+        <p>Images came from the Web Gallery of Art, The Metropolitan Museum of Art and the National Gallery of Art, plus image searches for specific artists, cleaned by hand. Prehistory and Antiquity have no movements, so their images are grouped by place or culture.</p>
+        <p>The visualization used all 29 movements. Classification dropped four that scored too badly, and used 25,043 images.</p>
+      </div>
+      <div class="text">
+        <h2 class="visually-hidden">The 2015 visualization</h2>
+        <p>For the visualization course, every image got a dominant colour, a mean colour, a luminance and a hue. About 9,000 distinct mean colours were snapped to a 512-colour palette, and a D3 streamgraph showed each colour's share of works through the movements, in historical order. The scatterplot further down placed every image by its luminance and red.</p>
+      </div>
+    </div>
+    <figure class="chart block-full">
+      <p class="chart-title">Images per movement, in historical order</p>
+      <p class="chart-sub">From the 2015 spreadsheet of artists per movement. Grey: not used for classification.</p>
+      <ol class="cols" style="--n:29;--scale:2700" aria-label="Images per movement">
+          <li style="--v:937;--i:0" title="Prehistory: 937 images"><i></i><span class="visually-hidden">Prehistory: 937 images</span></li>
+          <li style="--v:779;--i:1" title="Antiquity: 779 images"><i></i><span class="visually-hidden">Antiquity: 779 images</span></li>
+          <li style="--v:954;--i:2" title="Gothic: 954 images"><i></i><span class="visually-hidden">Gothic: 954 images</span></li>
+          <li style="--v:1384;--i:3" title="Renaissance: 1,384 images"><i></i><span class="visually-hidden">Renaissance: 1,384 images</span></li>
+          <li class="dropped" style="--v:462;--i:4" title="Modern Chinese: 462 images (not used for classification)"><i></i><span class="visually-hidden">Modern Chinese: 462 images, not used for classification</span></li>
+          <li style="--v:854;--i:5" title="Mannerism: 854 images"><i></i><span class="visually-hidden">Mannerism: 854 images</span></li>
+          <li style="--v:1791;--i:6" title="Baroque: 1,791 images"><i></i><span class="visually-hidden">Baroque: 1,791 images</span></li>
+          <li style="--v:1076;--i:7" title="Rococo: 1,076 images"><i></i><span class="visually-hidden">Rococo: 1,076 images</span></li>
+          <li class="dropped" style="--v:354;--i:8" title="Neoclassicism: 354 images (not used for classification)"><i></i><span class="visually-hidden">Neoclassicism: 354 images, not used for classification</span></li>
+          <li style="--v:1135;--i:9" title="Romanticism: 1,135 images"><i></i><span class="visually-hidden">Romanticism: 1,135 images</span></li>
+          <li style="--v:856;--i:10" title="Realism: 856 images"><i></i><span class="visually-hidden">Realism: 856 images</span></li>
+          <li style="--v:2673;--i:11" title="Impressionism: 2,673 images"><i></i><span class="visually-hidden">Impressionism: 2,673 images</span></li>
+          <li class="dropped" style="--v:902;--i:12" title="Symbolism: 902 images (not used for classification)"><i></i><span class="visually-hidden">Symbolism: 902 images, not used for classification</span></li>
+          <li style="--v:1076;--i:13" title="Post-Impressionism: 1,076 images"><i></i><span class="visually-hidden">Post-Impressionism: 1,076 images</span></li>
+          <li style="--v:755;--i:14" title="Neo-Impressionism: 755 images"><i></i><span class="visually-hidden">Neo-Impressionism: 755 images</span></li>
+          <li class="dropped" style="--v:632;--i:15" title="Art Nouveau: 632 images (not used for classification)"><i></i><span class="visually-hidden">Art Nouveau: 632 images, not used for classification</span></li>
+          <li style="--v:505;--i:16" title="Russian avant-garde: 505 images"><i></i><span class="visually-hidden">Russian avant-garde: 505 images</span></li>
+          <li style="--v:946;--i:17" title="Fauvism: 946 images"><i></i><span class="visually-hidden">Fauvism: 946 images</span></li>
+          <li style="--v:1789;--i:18" title="Expressionism: 1,789 images"><i></i><span class="visually-hidden">Expressionism: 1,789 images</span></li>
+          <li style="--v:1060;--i:19" title="Cubism: 1,060 images"><i></i><span class="visually-hidden">Cubism: 1,060 images</span></li>
+          <li style="--v:465;--i:20" title="Futurism: 465 images"><i></i><span class="visually-hidden">Futurism: 465 images</span></li>
+          <li style="--v:277;--i:21" title="Dada: 277 images"><i></i><span class="visually-hidden">Dada: 277 images</span></li>
+          <li style="--v:232;--i:22" title="De Stijl: 232 images"><i></i><span class="visually-hidden">De Stijl: 232 images</span></li>
+          <li style="--v:1284;--i:23" title="Surrealism: 1,284 images"><i></i><span class="visually-hidden">Surrealism: 1,284 images</span></li>
+          <li style="--v:909;--i:24" title="Abstract Expressionism: 909 images"><i></i><span class="visually-hidden">Abstract Expressionism: 909 images</span></li>
+          <li style="--v:405;--i:25" title="Pop Art: 405 images"><i></i><span class="visually-hidden">Pop Art: 405 images</span></li>
+          <li style="--v:1029;--i:26" title="Op Art: 1,029 images"><i></i><span class="visually-hidden">Op Art: 1,029 images</span></li>
+          <li style="--v:1309;--i:27" title="Graffiti: 1,309 images"><i></i><span class="visually-hidden">Graffiti: 1,309 images</span></li>
+          <li style="--v:667;--i:28" title="Hyperrealism: 667 images"><i></i><span class="visually-hidden">Hyperrealism: 667 images</span></li>
+      </ol>
+      <ol class="cols-labels" style="--n:29" aria-hidden="true">
+          <li>Prehistory</li>
+          <li>Antiquity</li>
+          <li>Gothic</li>
+          <li>Renaissance</li>
+          <li>Modern Chinese</li>
+          <li>Mannerism</li>
+          <li>Baroque</li>
+          <li>Rococo</li>
+          <li>Neoclassicism</li>
+          <li>Romanticism</li>
+          <li>Realism</li>
+          <li>Impressionism</li>
+          <li>Symbolism</li>
+          <li>Post-Impressionism</li>
+          <li>Neo-Impressionism</li>
+          <li>Art Nouveau</li>
+          <li>Russian avant-garde</li>
+          <li>Fauvism</li>
+          <li>Expressionism</li>
+          <li>Cubism</li>
+          <li>Futurism</li>
+          <li>Dada</li>
+          <li>De Stijl</li>
+          <li>Surrealism</li>
+          <li>Abstract Expressionism</li>
+          <li>Pop Art</li>
+          <li>Op Art</li>
+          <li>Graffiti</li>
+          <li>Hyperrealism</li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="colour-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="colour-title"><span class="yr then">2015 · the visualization</span>Colour across art history</h2>
+        <p>The streamgraph page and its data survived. It is ported from D3 v2 to plain SVG and draws the 2015 data unchanged: 133 palette colours across 29 movements. The three things it still lacked in June 2015 are finished: the tooltip follows the mouse, it shows an example work for each colour, and the axis names the movements. It runs at the top of this page.</p>
+        <p>The 2015 images are lost, so the example works come from the 2026 rebuild, and the tooltip says so.</p>
+      </div>
+      <div class="text">
+        <p>The rebuild draws the same chart from 16,899 licence-clear images in 18 movements. The twentieth-century movements still in copyright are missing. Side by side, some colours tell the same story in both years: near-black is 8.8% of Baroque works in 2015 and 8.9% in 2026.</p>
+        <p class="links">
+          <a class="btn ghost" href="colour/compare.html">2015 and 2026 side by side <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="colour/">The 2026 recreation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </div>
+    <figure class="fig scatter">
+      <div class="frame white"><picture><source srcset="../../assets/img/art/scatter-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="Scatterplot of thousands of painting thumbnails, luminance on the x axis and red on the y axis: dark browns bottom left, reds above, blues below, pale yellows top right"></picture></div>
+      <figcaption>The 2015 scatterplot: every image as a 10 × 10 thumbnail, luminance against red. It was too heavy for the browser and for the course website, so only this screenshot was ever published.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="next-title">
+  <div class="wrap">
+    <h2 id="next-title" class="read"><span class="yr now">2026 · in progress</span>What the rebuild will do</h2>
+    <ul class="caveats">
+      <li><b>Find licence-clear images</b><p>The 2015 images are gone. The candidates are public-domain works from Wikimedia Commons and The Met's open-access collection, matched to the same artists where possible.</p></li>
+      <li><b>Run the 2015 method again</b><p>BIC and Unser extractors and the SVM vote are being rebuilt in Python from the reports and the 2015 course code they grew from.</p></li>
+      <li><b>Add a modern model</b><p>A pretrained image model on the same images and folds, so the two methods can be compared fairly.</p></li>
+      <li><b>Keep 2015 beside it</b><p>The 66.4% stays on this page. Any new number will come with its dataset and its caveats.</p></li>
+    </ul>
+    <div class="soon">
+      <div><b>Coming soon</b><p>This page will show the re-run, its charts and the code when they are ready.</p></div>
+      <a class="btn ghost" href="https://github.com/ruthkb">Follow on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More research">
+  <a href="../slashdot-zoo-signs/"><small>← Previous</small><b>Friend or foe in a social network</b></a>
+  <a href="../../research/"><small>Back →</small><b>All research</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>
