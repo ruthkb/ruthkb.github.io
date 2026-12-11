@@ -336,6 +336,7 @@ main .btn.solid:hover { background: var(--now); border-color: var(--now); color:
 .facts dt { font: 500 .72rem/1.4 var(--mono); color: var(--plate-ink-2); letter-spacing: .01em; }
 .facts dd { margin: .15rem 0 0; font-size: .95rem; }
 .facts a { text-decoration-color: var(--plate-line); }
+.p-hero .facts + .ctas { margin-top: calc(var(--space-5) - var(--space-7)); }
 .hero-figure { margin: 0; }
 .hero-figure .frame { border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: #000; }
 .hero-figure > .specimen, .hero-figure > .term { border-radius: var(--radius) var(--radius) 0 0; }
@@ -548,6 +549,10 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 .soon p { margin: 0; }
 .soon b { display: block; font-variation-settings: "wdth" 110; font-size: 1.1rem; margin-bottom: .2rem; }
 @media (max-width: 40rem) { .soon { grid-template-columns: minmax(0, 1fr); } }
+.block.try { padding: var(--space-6) 0; }
+.soon.now { background: var(--now-soft); margin-top: 0; }
+main .soon .btn.solid { background: var(--now); border-color: var(--now); color: var(--bg); }
+main .soon .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 /* landmark replay canvas */
 .replay { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; }
@@ -627,10 +632,11 @@ pre.code { background: var(--surface); border: 1px solid var(--line); border-rad
 @keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
 .js .hero .who, .js .hero h1, .js .hero .lede, .js .hero .ctas,
-.js .p-hero .crumb, .js .p-hero h1, .js .p-hero .sub, .js .p-hero .facts { animation: rise .9s var(--ease) both; }
+.js .p-hero .crumb, .js .p-hero h1, .js .p-hero .sub, .js .p-hero .facts, .js .p-hero .ctas { animation: rise .9s var(--ease) both; }
 .js .hero h1, .js .p-hero h1 { animation-delay: .06s; }
 .js .hero .lede, .js .p-hero .sub { animation-delay: .14s; }
 .js .hero .ctas, .js .p-hero .facts { animation-delay: .2s; }
+.js .p-hero .ctas { animation-delay: .26s; }
 .js .lightbox a { animation: unveil 1s var(--ease) both; }
 .js .lightbox a:nth-child(2) { animation-delay: .1s; }
 .js .lightbox a:nth-child(3) { animation-delay: .2s; }
