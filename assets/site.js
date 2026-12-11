@@ -1,6 +1,10 @@
 /* ruthkb.github.io — small progressive enhancements. Everything works without this file. */
 (() => {
   const root = document.documentElement;
+  const pt = /^pt/i.test(root.lang);
+  const T = pt
+    ? { light: "Mudar para o tema claro", dark: "Mudar para o tema escuro", play: "Tocar", pause: "Pausar", frame: "quadro" }
+    : { light: "Switch to light theme", dark: "Switch to dark theme", play: "Play", pause: "Pause", frame: "frame" };
 
   /* opened straight from disk (file://): folders don't open their index.html, so point links at it.
      On GitHub Pages and any local server the clean URLs stay as they are. */
@@ -18,7 +22,7 @@
   const btn = document.querySelector(".theme-toggle");
   const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
   const current = () => root.dataset.theme || (systemDark() ? "dark" : "light");
-  const label = () => btn && btn.setAttribute("aria-label", current() === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  const label = () => btn && btn.setAttribute("aria-label", current() === "dark" ? T.light : T.dark);
   if (btn) {
     label();
     btn.addEventListener("click", () => {
@@ -30,6 +34,35 @@
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* language: the EN/PT switch remembers the choice; until there is one, a reader whose browser
+     prefers the other language gets a small, dismissable hint. Never a redirect. */
+  const sw = document.querySelector(".lang-switch");
+  const store = (v) => { try { localStorage.setItem("lang", v); } catch (e) { /* private mode: fine */ } };
+  if (sw) {
+    const other = pt ? "en" : "pt";
+    sw.addEventListener("click", () => store(other));
+    let chosen = null;
+    try { chosen = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
+    const first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    const wantsPt = first.startsWith("pt");
+    if (!chosen && first && wantsPt !== pt) {
+      const H = pt
+        ? { lang: "en", text: "This site is also in English.", go: "Read in English", close: "Dismiss" }
+        : { lang: "pt-BR", text: "Este site também está em português.", go: "Ler em português", close: "Fechar" };
+      const box = document.createElement("aside");
+      box.className = "lang-hint"; box.lang = H.lang; box.setAttribute("aria-label", H.go);
+      box.innerHTML = `<p></p><a></a><button type="button" class="x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`;
+      box.querySelector("p").textContent = H.text;
+      const go = box.querySelector("a");
+      go.href = sw.href; go.hreflang = H.lang; go.textContent = H.go + " →";
+      go.addEventListener("click", () => store(other));
+      const x = box.querySelector(".x");
+      x.setAttribute("aria-label", H.close);
+      x.addEventListener("click", () => { store(pt ? "pt" : "en"); box.classList.remove("in"); setTimeout(() => box.remove(), 400); });
+      setTimeout(() => { document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 900);
+    }
+  }
 
   /* charts grow when they first scroll into view (they are fully drawn before that) */
   const charts = document.querySelectorAll(".chart");
@@ -51,7 +84,7 @@
     ctl.type = "button"; ctl.className = "ctl";
     v.after(ctl);
     let userPaused = false;
-    const sync = () => { ctl.textContent = v.paused ? "Play" : "Pause"; };
+    const sync = () => { ctl.textContent = v.paused ? T.play : T.pause; };
     v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
     const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
     ctl.addEventListener("click", () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
@@ -141,7 +174,7 @@
         ctx.fillStyle = "#fff";
         for (const pt of q) { ctx.beginPath(); ctx.arc(pt[0], pt[1], 3.2, 0, Math.PI * 2); ctx.fill(); }
       });
-      if (frameNo) frameNo.textContent = `frame ${String(i + 1).padStart(3, "0")} / ${frames.length}`;
+      if (frameNo) frameNo.textContent = `${T.frame} ${String(i + 1).padStart(3, "0")} / ${frames.length}`;
     }
 
     // full trail for the static (reduced-motion / paused-at-end) view
@@ -164,7 +197,7 @@
     }
     const setPlaying = (on) => {
       playing = on;
-      if (ctl) ctl.textContent = on ? "Pause" : "Play";
+      if (ctl) ctl.textContent = on ? T.pause : T.play;
       cancelAnimationFrame(raf);
       if (on) raf = requestAnimationFrame(tick); else if (i) draw(i - 1, trail); else draw(still, fullTrail);
     };

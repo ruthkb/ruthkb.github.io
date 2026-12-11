@@ -200,6 +200,7 @@ Flat. There are no shadows anywhere. Depth comes from tone: dark plates against 
 - Use one family with width and weight contrast; keep mono for data.
 - Test from 320px to 1440px wide, in both themes, and with reduced motion on.
 - Regenerate social cards with `python tools/make_og.py` when a title or headline number changes.
+- Every page has a Portuguese twin under `pt/`. Change both, then run `python tools/i18n.py` (see the README).
 
 **Don't**
 - Don't add shadows, gradients, glass, side-stripe borders, or a radius above 12px on boxes.

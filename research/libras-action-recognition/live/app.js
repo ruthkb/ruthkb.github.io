@@ -22,6 +22,21 @@ const state = {
   fps: 0, last: 0, delegate: "",
 };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MODEL = new URL("model/", import.meta.url).href;   // works from the English page and from its pt/ twin
+const PT = /^pt/i.test(document.documentElement.lang);
+const T = PT ? {
+  loading: "Carregando os modelos (~12 MB, só uma vez)…", refused: "A permissão da câmera foi negada.", failed: "Não foi possível iniciar: ",
+  status: (fps, dev, w, h) => `${fps} fps · ${dev} · câmera ${w}×${h}, recorte 16:9`,
+  learning: (n, of) => `Aprendendo o fundo: ${n}/${of}<br>saia do quadro`, signing: "● sinalizando",
+  tooFew: "Poucos quadros capturados; tente de novo.", unsure: "Não tenho certeza. Confira a referência abaixo e tente de novo.",
+  ref: (w) => `Referência de ${w}`, pct: (p) => `${p}%`,
+} : {
+  loading: "Loading models (~12 MB, once)…", refused: "Camera permission was refused.", failed: "Could not start: ",
+  status: (fps, dev, w, h) => `${fps} fps · ${dev} · ${w}×${h} camera, 16:9 crop`,
+  learning: (n, of) => `Learning the background: ${n}/${of}<br>step out of the frame`, signing: "● signing",
+  tooFew: "Too few frames captured; try again.", unsure: "Not sure. Check the reference below and try again.",
+  ref: (w) => `Reference for ${w}`, pct: (p) => `${p} %`,
+};
 
 // ---------- UI ----------
 document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -58,7 +73,7 @@ const status = (s) => ($("#status").textContent = s);
 // ---------- start ----------
 async function start(file) {
   $("#startBtn").disabled = true;
-  status("Loading models (~12 MB, once)…");
+  status(T.loading);
   try {
     let video;
     if (file) {   // a recorded video, looped: same processing as the camera
@@ -76,13 +91,13 @@ async function start(file) {
     loop();
   } catch (e) {
     $("#startBtn").disabled = false;
-    status(e.name === "NotAllowedError" ? "Camera permission was refused." : "Could not start: " + e.message);
+    status(e.name === "NotAllowedError" ? T.refused : T.failed + e.message);
     console.error(e);
   }
 }
 
 async function loadModels() {
-  state.gru = state.gru || await loadGRU("model/");
+  state.gru = state.gru || await loadGRU(MODEL);
   if (state.det) return;
   try { state.det = await createDetectors({ delegate: "GPU" }); state.delegate = "GPU"; }
   catch { state.det = await createDetectors({ delegate: "CPU" }); state.delegate = "CPU"; }
@@ -122,7 +137,7 @@ function frame() {
   const now = performance.now();
   if (state.last) state.fps = 0.9 * state.fps + 0.1 * (1000 / (now - state.last));
   state.last = now;
-  status(`${state.fps.toFixed(0)} fps · ${state.delegate} · ${v.videoWidth}×${v.videoHeight} camera, 16:9 crop`);
+  status(T.status(state.fps.toFixed(0), state.delegate, v.videoWidth, v.videoHeight));
 }
 
 function updateTrails(hands) {
@@ -198,7 +213,7 @@ function drawBackground(ts) {
     if (bg.n === BG_LEARN_FRAMES) bg.model = bg.sum.map((v) => v / BG_LEARN_FRAMES);
     vctx.drawImage(proc, 0, 0);
     vctx.restore(); vctx.save();
-    overlay(`<span class="small">Learning the background: ${bg.n}/${BG_LEARN_FRAMES}<br>step out of the frame</span>`);
+    overlay(`<span class="small">${T.learning(bg.n, BG_LEARN_FRAMES)}</span>`);
     vctx.setTransform(-1, 0, 0, 1, PROC_W, 0);
     return;
   }
@@ -220,7 +235,7 @@ async function startSign() {
   $("#signBtn").disabled = true;
   state.word = null; $("#top3").innerHTML = "";
   for (const n of [3, 2, 1]) { overlay(String(n)); await sleep(700); }
-  overlay('<span class="small">● signing</span>');
+  overlay(`<span class="small">${T.signing}</span>`);
   state.trails = [[], []];
   state.recording = { feats: [], t0: performance.now() };
   await sleep(RECORD_MS);
@@ -231,25 +246,25 @@ async function startSign() {
 }
 
 function classify(feats) {
-  if (feats.length < 8) { status("Too few frames captured; try again."); return; }
+  if (feats.length < 8) { status(T.tooFew); return; }
   const probs = softmax(state.gru.run(resample(normalise(feats), state.gru.meta.T)));
   const ranked = probs.map((p, i) => [p, state.gru.classes[i]]).sort((a, b) => b[0] - a[0]);
   state.word = LABELS[ranked[0][1]];
   $("#top3").innerHTML = ranked.slice(0, 3).map(([p, c]) =>
-    `<li>${LABELS[c]}<span>${(100 * p).toFixed(0)} %</span><i><b style="width:${(100 * p).toFixed(1)}%"></b></i></li>`).join("")
-    + (ranked[0][0] < 0.5 ? `<li class="hint">Not sure. Check the reference below and try again.</li>` : "");
+    `<li>${LABELS[c]}<span>${T.pct((100 * p).toFixed(0))}</span><i><b style="width:${(100 * p).toFixed(1)}%"></b></i></li>`).join("")
+    + (ranked[0][0] < 0.5 ? `<li class="hint">${T.unsure}</li>` : "");
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- reference signs (landmarks only) ----------
 (async () => {
-  const ref = await (await fetch("model/signs.json")).json();
+  const ref = await (await fetch(MODEL + "signs.json")).json();
   const grid = $("#signGrid");
   for (const [sign, frames] of Object.entries(ref.signs)) {
     const btn = document.createElement("button"); btn.className = "sign";
     const c = Object.assign(document.createElement("canvas"), { width: 320, height: 180 });
     btn.append(c, Object.assign(document.createElement("span"), { textContent: LABELS[sign] }));
-    btn.setAttribute("aria-label", `Reference for ${LABELS[sign]}`);
+    btn.setAttribute("aria-label", T.ref(LABELS[sign]));
     btn.addEventListener("click", () => {
       const big = btn.classList.toggle("big");
       grid.querySelectorAll(".sign.big").forEach((o) => o !== btn && o.classList.remove("big"));

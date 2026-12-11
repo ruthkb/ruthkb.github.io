@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Renders a 1200×630 social-preview card. Used by tools/make_og.sh; not linked from the site.
-     Parameters come from the URL hash as JSON: {kicker, title, then, now, thenLabel, nowLabel, img, term:[...]} -->
+     Parameters come from the URL hash as JSON: {kicker, title, then, now, thenLabel, nowLabel, img, term:[...], site, lang} -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -39,13 +39,15 @@
   <div class="kicker" id="kicker"></div>
   <h1 id="title"></h1>
   <div class="tn" id="tn"></div>
-  <div class="who"><div><b>Ruth Keglevich</b> · SAP BTP &amp; Business AI</div><span>ruthkb.github.io</span></div>
+  <div class="who"><div><b>Ruth Keglevich</b> · SAP BTP &amp; Business AI</div><span id="site">ruthkb.github.io</span></div>
 </div>
 <div class="right" id="right"></div>
 <script>
   const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
   document.getElementById("kicker").textContent = p.kicker;
   document.getElementById("title").textContent = p.title;
+  if (p.site) document.getElementById("site").textContent = p.site;
+  if (p.lang) document.documentElement.lang = p.lang;
   const tn = document.getElementById("tn");
   if (p.then) tn.innerHTML = `<div class="then"><small>${p.thenLabel}</small><b>${p.then}</b></div><i>→</i><div class="now"><small>${p.nowLabel}</small><b>${p.now}</b></div>`;
   const right = document.getElementById("right");
