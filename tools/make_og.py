@@ -33,8 +33,8 @@ CARDS = {
                  then="89.2%", thenLabel="2015 · published", now="85.6%", nowLabel="2026 · same data, re-run", img="/assets/img/libras/thumb.webp"),
     "slashdot-zoo-signs": dict(kicker="Research · 2014 → 2026", title="Friend or foe in a social network",
                  then="76.8%", thenLabel="2014 · reported", now="0.72 → 0.918", nowLabel="2026 · foe AUC", img="/assets/img/slashdot/thumb.webp", contain=True),
-    "art-movement-recognition": dict(kicker="Research · 2015 → rebuild in progress", title="Which art movement is this painting?",
-                 then="66.4%", thenLabel="2015 · reported", now="Coming soon", nowLabel="2026 · re-run", img="/assets/img/art/thumb.webp", contain=True),
+    "art-movement-recognition": dict(kicker="Research · 2015 → 2026", title="Which art movement is this painting?",
+                 then="66.4%", thenLabel="2015 · reported", now="37% → 79%", nowLabel="2026 · rebuilt → SigLIP 2", img="/assets/img/art/thumb.webp", contain=True),
 }
 
 def main():

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which art movement is this painting? · Ruth Keglevich</title>
-<meta name="description" content="My 2015 art-movement classifier and colour visualization, reconstructed from the reports. The rebuild with a modern method is in progress.">
+<meta name="description" content="My 2015 art-movement classifier and colour visualization, rebuilt from the reports on licence-clear images and compared with SigLIP 2 on the same split.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ruthkb.github.io/research/art-movement-recognition/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ruth Keglevich">
 <meta property="og:url" content="https://ruthkb.github.io/research/art-movement-recognition/">
 <meta property="og:title" content="Which art movement is this painting?">
-<meta property="og:description" content="My 2015 art-movement classifier and colour visualization, reconstructed from the reports. The rebuild with a modern method is in progress.">
+<meta property="og:description" content="My 2015 art-movement classifier and colour visualization, rebuilt from the reports on licence-clear images and compared with SigLIP 2 on the same split.">
 <meta property="og:image" content="https://ruthkb.github.io/assets/og/art-movement-recognition.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,13 +50,13 @@
   <div class="wrap">
     <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Research</a>
     <h1 id="title">Which art movement is this painting?</h1>
-    <p class="sub">In 2015 two UFMG courses shared one dataset of 38,833 paintings. One classified them into 25 art movements; the other showed how colour changes across art history. The code and the images were lost. The method is reconstructed from the reports; the re-run is being built.</p>
+    <p class="sub">In 2015 two UFMG courses shared one dataset of 38,833 paintings. One classified them into 25 art movements; the other showed how colour changes across art history. The code and the images were lost. I rebuilt the method from the reports, ran it on new licence-clear images, and put a modern image-text model next to it on the same split.</p>
     <dl class="facts">
       <div><dt>Courses</dt><dd>Machine Learning · Data Visualization, UFMG 2015</dd></div>
       <div><dt>Then</dt><dd>BIC + Unser descriptors, SVM ensemble, D3</dd></div>
-      <div><dt>Now</dt><dd><span class="status">Rebuild in progress</span></dd></div>
+      <div><dt>Now</dt><dd>2015 method rebuilt in Python, SigLIP 2</dd></div>
       <div><dt>Report</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Data visualization report</a> (Portuguese, 3 pages)</dd></div>
-      <div><dt>Code</dt><dd>Repository not published yet</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
     </dl>
     <figure class="hero-figure">
       <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Interactive streamgraph: colour across art history, 2015 data" height="820" data-autoheight></iframe></div>
@@ -68,15 +68,17 @@
 <section class="summary" aria-label="Summary">
   <div class="wrap summary-grid">
     <div>
-      <p class="lead">Colour and texture histograms, an ensemble of SVMs and a weighted vote reached 66.4% across 25 movements in 2015. The rebuild will run that method again on a new, licence-clear dataset, next to a modern image model, and keep the 2015 number beside both.</p>
+      <p class="lead">Colour and texture histograms, an ensemble of SVMs and a vote reached 66.4% across 25 movements in 2015. Rebuilt and run on 16,894 licence-clear images in 18 movements, the same method reaches 37.4%. A linear probe on SigLIP 2 image embeddings, trained on the same 160 images per movement, reaches 76.0%.</p>
     </div>
     <div>
-      <div class="tn">
-        <div class="side then"><span class="label">2015 · as reported</span><b>66.4%</b><small>25 movements, weighted vote, 1,000 validation images</small></div>
+      <div class="tn three">
+        <div class="side then"><span class="label">2015 · as reported</span><b>66.4%</b><small>25 movements, images lost, not re-run</small></div>
         <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="side now"><span class="label">2026 · re-run</span><b>Coming soon</b><small>data source being chosen</small></div>
+        <div class="side now"><span class="label">2026 · 2015 method, rebuilt</span><b>37.4%</b><small>18 movements, new images, same vote</small></div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="side now modern"><span class="label">2026 · SigLIP 2 + linear probe</span><b>78.9%</b><small>same 18 movements and 720 validation images</small></div>
       </div>
-      <p class="note">The report does not say whether the validation images were also used for tuning, so 66.4% may be optimistic.</p>
+      <p class="note">Two different tests. 66.4% is the 2015 report: 25 movements, other images, an unknown split, and possibly validation images used for tuning. 37.4% and 78.9% share one test, so they can be compared directly.</p>
     </div>
   </div>
 </section>
@@ -203,7 +205,7 @@
         <p>The 2015 images are lost, so the example works come from the 2026 rebuild, and the tooltip says so.</p>
       </div>
       <div class="text">
-        <p>The rebuild draws the same chart from 16,899 licence-clear images in 18 movements. The twentieth-century movements still in copyright are missing. Side by side, some colours tell the same story in both years: near-black is 8.8% of Baroque works in 2015 and 8.9% in 2026.</p>
+        <p>The rebuild draws the same chart from 16,894 licence-clear images in 18 movements. The twentieth-century movements still in copyright are missing. Side by side, some colours tell the same story in both years: near-black is 8.8% of Baroque works in 2015 and 8.9% in 2026.</p>
         <p class="links">
           <a class="btn ghost" href="colour/compare.html">2015 and 2026 side by side <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="colour/">The 2026 recreation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -217,18 +219,93 @@
   </div>
 </section>
 
-<section class="block" aria-labelledby="next-title">
+<section class="block" aria-labelledby="res-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="res-title"><span class="yr now">2026 · same images, same split</span>The 2015 method next to SigLIP 2</h2>
+      <p>The 2015 images are lost, so the rebuild uses the same artists from licence-clear sources: Wikimedia Commons through Wikidata, and The Met's open-access collection for Antiquity. Each artist is capped at their 2015 image count. Seven movements fall short because their works are still in copyright: Surrealism, Abstract Expressionism, Dada, Pop Art, Op Art, Hyperrealism and Futurism.</p>
+      <p>That leaves 16,894 images in 18 movements, split as in 2015: 40 random validation images per movement, the rest for training. Every method uses exactly this split.</p>
+      <p>The 2015 ranking holds. Colour beats texture, and voting five BIC models adds about 4 points, as it did in 2015 (39.6% to 44.4% then, 33.9% to 37.8% now). The V2 jump does not: V2 lands on V1. Two thirds of the images are decided by a 3-of-5 majority anyway, and the D_mix fallback is weak, because in BIC + Unser the texture values dominate the distance.</p>
+      <p>The 2015 test cannot be repeated, so this does not show that 66.4% was wrong. It shows that the method as described does not produce that jump on this data.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Accuracy on 18 movements, all run in 2026</p>
+      <p class="chart-sub">720 validation images, 40 per movement; chance is 5.6%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Method</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">Unser SVM<small>2015 method, texture</small></th><td><div class="bar"><i style="--v:19.3"></i><span>19.3%</span></div></td></tr>
+          <tr class="then"><th scope="row">D_mix SVM<small>2015 method, BIC + Unser</small></th><td><div class="bar"><i style="--v:26.4"></i><span>26.4%</span></div></td></tr>
+          <tr class="then"><th scope="row">One BIC SVM<small>2015 method, mean of D1–D5</small></th><td><div class="bar"><i style="--v:33.9"></i><span>33.9%</span></div></td></tr>
+          <tr class="then"><th scope="row">V1, majority vote<small>2015 method</small></th><td><div class="bar"><i style="--v:37.8"></i><span>37.8%</span></div></td></tr>
+          <tr class="then best"><th scope="row">V2, vote with D_mix fallback<small>2015 method</small></th><td><div class="bar"><i style="--v:37.4"></i><span>37.4%</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2, zero-shot<small>no training, 3 text prompts per movement</small></th><td><div class="bar"><i style="--v:38.6"></i><span>38.6%</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2 + linear probe<small>160 images per movement, as in 2015</small></th><td><div class="bar"><i style="--v:76.0"></i><span>76.0%</span></div></td></tr>
+          <tr class="now best"><th scope="row">SigLIP 2 + linear probe<small>all 16,174 training images</small></th><td><div class="bar"><i style="--v:78.9"></i><span>78.9%</span></div></td></tr>
+          <tr class="base"><th scope="row">Chance</th><td><div class="bar"><i style="--v:5.6"></i><span>5.6%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">With 720 validation images the 95% margin is about ±3.6 points near 40% and ±3.0 near 78%. On two movements, Baroque against Impressionism with 200 images each, BIC reaches 75.5% and Unser 64.8%; the 2015 report gave 98% and 71% on a pair it does not name.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="modern-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="modern-title"><span class="yr now">2026 · the modern side</span>The features were the hard part</h2>
+      <p>SigLIP 2 with no training at all, given three text prompts per movement, matches the whole 2015 pipeline at 38.6%. It recognises what words describe well: Prehistory, Antiquity, Graffiti and the Renaissance score 70% to 83%. It fails where neighbouring movements look alike. It answers "Impressionism" once in 720 images and "Post-Impressionism" 162 times.</p>
+      <p>Trained on the same 160 images per movement the 2015 SVMs saw, a linear model on SigLIP 2 embeddings reaches 76.0%, twice the 2015 method on the same split. All 16,174 training images add only 3 more points. In 2015 the descriptors had to be designed; in 2026 they come ready made.</p>
+      <p>De Stijl stays at 42.5% because labels come from artists, not works. Mondrian's and van Doesburg's early landscapes count as De Stijl. Of the 23 De Stijl works the best model missed, 22 are figurative paintings of the kind both made before 1917.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Accuracy per movement, %</p>
+      <p class="chart-sub">40 validation images each</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Movement</th><th class="num" scope="col">2015 method V2</th><th class="num" scope="col">SigLIP 2 zero-shot</th><th class="num" scope="col">SigLIP 2 probe</th></tr></thead>
+          <tbody>
+            <tr><td>Prehistory</td><td class="num">55.0</td><td class="num">80.0</td><td class="num">87.5</td></tr>
+            <tr><td>Antiquity</td><td class="num">60.0</td><td class="num">82.5</td><td class="num">100.0</td></tr>
+            <tr><td>Gothic</td><td class="num">32.5</td><td class="num">7.5</td><td class="num">80.0</td></tr>
+            <tr><td>Renaissance</td><td class="num">27.5</td><td class="num">70.0</td><td class="num">75.0</td></tr>
+            <tr><td>Mannerism</td><td class="num">40.0</td><td class="num">30.0</td><td class="num">70.0</td></tr>
+            <tr><td>Baroque</td><td class="num">27.5</td><td class="num">30.0</td><td class="num">97.5</td></tr>
+            <tr><td>Rococo</td><td class="num">37.5</td><td class="num">20.0</td><td class="num">77.5</td></tr>
+            <tr><td>Romanticism</td><td class="num">22.5</td><td class="num">57.5</td><td class="num">92.5</td></tr>
+            <tr><td>Realism</td><td class="num">32.5</td><td class="num">7.5</td><td class="num">82.5</td></tr>
+            <tr><td>Impressionism</td><td class="num">17.5</td><td class="num">0.0</td><td class="num">87.5</td></tr>
+            <tr><td>Post-Impressionism</td><td class="num">25.0</td><td class="num">72.5</td><td class="num">75.0</td></tr>
+            <tr><td>Neo-Impressionism</td><td class="num">55.0</td><td class="num">5.0</td><td class="num">77.5</td></tr>
+            <tr><td>Russian Avant-garde</td><td class="num">47.5</td><td class="num">22.5</td><td class="num">52.5</td></tr>
+            <tr><td>Fauvism</td><td class="num">35.0</td><td class="num">15.0</td><td class="num">65.0</td></tr>
+            <tr><td>Expressionism</td><td class="num">25.0</td><td class="num">25.0</td><td class="num">82.5</td></tr>
+            <tr><td>Cubism</td><td class="num">45.0</td><td class="num">65.0</td><td class="num">80.0</td></tr>
+            <tr><td>De Stijl</td><td class="num">42.5</td><td class="num">22.5</td><td class="num">42.5</td></tr>
+            <tr><td>Graffiti</td><td class="num">45.0</td><td class="num">82.5</td><td class="num">95.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="note">Per image, the 2015 features took 392 ms and the SigLIP 2 embedding 1.1 s on a laptop CPU that was short of memory: an upper bound, not a benchmark.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
   <div class="wrap">
-    <h2 id="next-title" class="read"><span class="yr now">2026 · in progress</span>What the rebuild will do</h2>
-    <ul class="caveats">
-      <li><b>Find licence-clear images</b><p>The 2015 images are gone. The candidates are public-domain works from Wikimedia Commons and The Met's open-access collection, matched to the same artists where possible.</p></li>
-      <li><b>Run the 2015 method again</b><p>BIC and Unser extractors and the SVM vote are being rebuilt in Python from the reports and the 2015 course code they grew from.</p></li>
-      <li><b>Add a modern model</b><p>A pretrained image model on the same images and folds, so the two methods can be compared fairly.</p></li>
-      <li><b>Keep 2015 beside it</b><p>The 66.4% stays on this page. Any new number will come with its dataset and its caveats.</p></li>
-    </ul>
-    <div class="soon">
-      <div><b>Coming soon</b><p>This page will show the re-run, its charts and the code when they are ready.</p></div>
-      <a class="btn ghost" href="https://github.com/ruthkb">Follow on GitHub</a>
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python 3.11 on CPU; no GPU or API key is needed. The repository lists every image with its author, licence and source page, but stores none: the thumbnails, about 1.5 GB, download from Wikimedia Commons and The Met. SigLIP 2, another 1.5 GB, downloads from Hugging Face on first use. <a href="https://github.com/ruthkb/art-movement-recognition/blob/main/METHOD.md">METHOD.md</a> says where each detail of the 2015 method comes from and which ones had to be assumed.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/art-movement-recognition">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>pip install -r requirements.txt
+python -I scripts/fetch_images.py --workers 2
+python -I scripts/extract_features.py
+python -I original/train_eval.py
+python -I modern/embed.py    # needs PyTorch + transformers
+python -I modern/probe.py
+python -I scripts/compare.py # writes results/COMPARISON.md</code></pre>
     </div>
   </div>
 </section>
