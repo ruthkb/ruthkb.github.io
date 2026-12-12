@@ -607,6 +607,12 @@ main .soon .btn.solid:hover { background: var(--ink); border-color: var(--ink); 
 .clip { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; }
 .clip video { width: 100%; height: auto; aspect-ratio: 520 / 540; object-fit: cover; }
 .clip.wide video { aspect-ratio: 4 / 3; }
+.clip.hd video { aspect-ratio: 16 / 9; }
+.media-pair.wide-pair { margin-top: var(--space-5); }
+.demo-fig { margin-top: var(--space-5); }
+.clip.demo video { aspect-ratio: 1080 / 448; }
+/* 16:9 clips in the 3:2 hero tiles: keep the left edge, where the demo writes the word */
+.lightbox video.word-left { object-position: 2% 50%; }
 .clip.contain video { object-fit: contain; }
 .clip .ctl {
   position: absolute; right: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .4rem;
